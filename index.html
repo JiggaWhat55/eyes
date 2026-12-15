@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <title>Eyes — Photorealistic Interactive Gaze</title>
+  <meta name="description" content="A minimalist, pure-black interactive pair of photorealistic 3D eyes that watches your face via on-device camera or follows your cursor and touch." />
+  <meta property="og:title" content="Eyes — Photorealistic Interactive Gaze" />
+  <meta property="og:description" content="A pair of hyper-realistic 3D eyes that watches you in real time — 100% private and on-device." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <h1 class="visually-hidden">Eyes</h1>
+
+    <canvas
+      id="eyeCanvas"
+      class="eye-canvas"
+      aria-label="Interactive photorealistic eyes. Move pointer or touch to guide gaze, tap to blink."
+    ></canvas>
+
+    <div
+      id="messageBox"
+      class="message-box"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+      data-visible="false"
+    ></div>
+
+    <div
+      id="statusToast"
+      class="status-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+      data-visible="false"
+    ></div>
+
+    <div class="bottom-chrome" id="bottomChrome">
+      <p id="hintLine" class="hint-line">Move pointer or touch to guide gaze · Tap to blink</p>
+
+      <div
+        id="controlsBar"
+        class="controls-bar"
+        role="toolbar"
+        aria-label="Eye tracking controls"
+        data-dimmed="false"
+      >
+        <button
+          id="watchHarderBtn"
+          type="button"
+          class="pill-btn"
+          aria-pressed="false"
+        >
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="watchHarderLabel">Watch Harder</span>
+        </button>
+
+        <button
+          id="watchEvenHarderBtn"
+          type="button"
+          class="pill-btn"
+          aria-pressed="false"
+        >
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="watchEvenHarderLabel">Even Harder</span>
+        </button>
+
+        <button
+          id="cameraBtn"
+          type="button"
+          class="pill-btn"
+          aria-pressed="false"
+        >
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="cameraBtnLabel">Camera</span>
+        </button>
+
+        <button
+          id="pauseBtn"
+          type="button"
+          class="pill-btn pill-btn--subtle"
+          aria-label="Pause eye animation"
+        >
+          Pause
+        </button>
+
+        <button
+          id="fullscreenBtn"
+          type="button"
+          class="pill-btn pill-btn--subtle"
+          aria-pressed="false"
+        >
+          Fullscreen
+        </button>
+
+        <a
+          id="privacyLink"
+          class="privacy-link"
+          href="./privacy-policy.html"
+        >
+          Privacy
+        </a>
+      </div>
+    </div>
+
+    <section id="fallbackCard" class="fallback-card" aria-labelledby="fallbackTitle" hidden>
+      <h2 id="fallbackTitle">WebGL2 Unavailable</h2>
+      <p>
+        Your browser or device does not currently have WebGL2 hardware acceleration enabled,
+        which is required to render the 3D eyeball shader.
+      </p>
+    </section>
+  </main>
+
+  <dialog
+    id="cameraDialog"
+    class="camera-dialog"
+    closedby="any"
+    aria-labelledby="cameraDialogTitle"
+    aria-describedby="cameraDialogDesc"
+  >
+    <h1 id="cameraDialogTitle">Let the eyes watch you</h1>
+    <p id="cameraDialogDesc">
+      Uses your front camera locally inside your browser to track where you move.
+      No photos, video, or facial data are ever recorded, saved, or sent anywhere.
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="touch" class="dialog-btn dialog-btn--secondary" autofocus>
+        Use Mouse / Touch
+      </button>
+      <button type="submit" value="allow" class="dialog-btn dialog-btn--primary">
+        Allow Camera
+      </button>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
